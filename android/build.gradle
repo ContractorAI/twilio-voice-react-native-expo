@@ -33,10 +33,10 @@ def safeExtGet(prop, fallback) {
 
 android {
   namespace 'com.twiliovoicereactnative'
-  compileSdk safeExtGet('TwilioVoiceReactNative_compileSdkVersion', 34)
+  compileSdk safeExtGet('TwilioVoiceReactNative_compileSdkVersion', 37)
   defaultConfig {
     minSdkVersion safeExtGet('TwilioVoiceReactNative_minSdkVersion', 24)
-    targetSdkVersion safeExtGet('TwilioVoiceReactNative_targetSdkVersion', 34)
+    targetSdkVersion safeExtGet('TwilioVoiceReactNative_targetSdkVersion', 36)
     versionCode 1
     versionName "1.0"
   }
