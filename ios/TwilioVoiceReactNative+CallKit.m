@@ -155,10 +155,12 @@ NSString * const kDefaultCallKitConfigurationName = @"Twilio Voice React Native"
     NSUUID *uuid = [NSUUID UUID];
     CXStartCallAction *startCallAction = [[CXStartCallAction alloc] initWithCallUUID:uuid handle:callHandle];
     CXTransaction *transaction = [[CXTransaction alloc] initWithAction:startCallAction];
+    RCTPromiseResolveBlock resolver = self.callPromiseResolver;
 
     [self.callKitCallController requestTransaction:transaction completion:^(NSError *error) {
         if (error) {
             NSLog(@"StartCallAction transaction request failed: %@", [error localizedDescription]);
+            [self rejectPromiseWithCode:resolver code:@(error.code) message:error.localizedDescription];
         } else {
             NSLog(@"StartCallAction transaction request successful");
 

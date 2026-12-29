@@ -617,8 +617,8 @@ RCT_EXPORT_METHOD(voice_connect_ios:(NSString *)accessToken
                   resolver:(RCTPromiseResolveBlock)resolver
                   rejecter:(RCTPromiseRejectBlock)rejecter)
 {
-    [self makeCallWithAccessToken:accessToken params:params contactHandle:contactHandle];
     self.callPromiseResolver = resolver;
+    [self makeCallWithAccessToken:accessToken params:params contactHandle:contactHandle];
 }
 
 RCT_EXPORT_METHOD(voice_getCalls:(RCTPromiseResolveBlock)resolver
